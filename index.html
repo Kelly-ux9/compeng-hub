@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CompEng Y1 Hub · CST Gikondo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ee;--card:#fbfdfb;--ink:#14231c;--mute:#566860;--line:#cfdad2;--acc:#0d6b4f;--accs:#d6eadf;--grid:rgba(13,107,79,.07);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a15;--card:#16251e;--ink:#e6f1ea;--mute:#93a79b;--line:#28392f;--acc:#5ad1a0;--accs:#1d3a2e;--grid:rgba(90,209,160,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a15;--card:#16251e;--ink:#e6f1ea;--mute:#93a79b;--line:#28392f;--acc:#5ad1a0;--accs:#1d3a2e;--grid:rgba(90,209,160,.06);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.15;margin:0 0 8px}
+h1{font-size:clamp(30px,7vw,48px);font-weight:800}h2{font-size:28px;font-weight:800}h3{font-size:20px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px 12px;overflow-x:auto}
+nav button{white-space:nowrap;border:none;background:none;font-weight:700;border-radius:99px;padding:10px 16px}
+nav button[aria-current=true]{background:var(--acc);color:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 16px;font-weight:700}
+button.p{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+input,select,textarea{width:100%;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.bands{display:flex;gap:6px;margin:12px 0}.bands i{width:14px;height:40px;border-radius:3px;animation:g .8s ease both}
+@keyframes g{from{transform:scaleY(0);transform-origin:bottom}}
+.note,.empty{color:var(--mute);font-size:15px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.av{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accs);color:var(--acc);font-weight:800;flex:none}
+.who{display:flex;gap:10px;align-items:center}
+.bar{height:10px;border-radius:99px;background:var(--accs);overflow:hidden}.bar div{height:100%;background:var(--acc)}
+.rx button{min-height:36px;padding:2px 10px;margin:4px 6px 0 0;border-radius:99px}.rx button.on{background:var(--accs);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700}
+.x{min-height:36px;padding:0 10px;border:none;background:none;color:var(--mute)}
+.bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.bd .b{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:var(--bg)}.bd .b.on{border-color:var(--acc);background:var(--accs)}.bd .ic{font-size:30px;display:block}.bd .b:not(.on) .ic{filter:grayscale(1);opacity:.4}.mini{font-size:22px;letter-spacing:2px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.sq{min-height:84px;font-size:13px;padding:6px;border-radius:12px;line-height:1.25}.sq.on{background:var(--accs);border-color:var(--acc)}img.av{object-fit:cover}#login label{display:block;margin-top:12px}#login [hidden]{display:none}.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);max-width:none;margin:0;padding:8px max(14px,calc((100% - 860px)/2));border-bottom:1px solid var(--line)}.top .who{flex:1;min-width:0}#me-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top>span:last-child{display:flex;gap:6px;flex:none}.top button{display:flex;align-items:center;gap:6px;min-width:44px;justify-content:center}.bl{display:none}.lbl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nav .sec{display:none}.panel{overflow-wrap:anywhere}.msgs{height:55vh;height:clamp(240px,calc(100dvh - 340px),640px)}img,textarea,select,input{max-width:100%}@media (min-width:420px){.bl{display:inline}}.panel{box-shadow:0 1px 2px rgba(20,35,28,.06),0 8px 24px rgba(20,35,28,.06)}main{padding-bottom:120px}nav#nav{position:fixed;top:auto;bottom:0;left:0;right:0;max-width:860px;margin:0 auto;border:1px solid var(--line);border-bottom:none;border-radius:20px 20px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));overflow:visible;background:var(--card);box-shadow:0 -6px 24px rgba(20,35,28,.1)}#nav button{display:flex;flex-direction:column;align-items:center;min-height:54px;padding:4px 2px;border-radius:14px;font-size:12px;font-weight:700;color:var(--mute);background:none;border:none}#nav button span:first-child{font-size:22px;line-height:1.1}#nav button[aria-current=true]{background:var(--accs);color:var(--acc)}#toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}.top button{min-height:40px;padding:4px 12px}.hero{background:linear-gradient(135deg,#0b3d2e,#0d6b4f);color:#fff;border-radius:22px;padding:20px;margin-bottom:14px}.hero h1{margin:4px 0}.hero p{margin:0;opacity:.88}.hero .bands{margin:0 0 12px}.hero .bands i{width:12px;height:34px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stats div{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 4px;text-align:center}.stats b{display:block;font-size:26px;font-family:'Bricolage Grotesque',sans-serif}.stats span{font-size:12px;opacity:.88}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:92px;text-align:left;border-radius:18px;padding:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 1px 2px rgba(20,35,28,.06)}.tile span:first-child{font-size:28px}.tile .note{font-weight:400}.bd{grid-auto-flow:column;grid-auto-columns:150px;grid-template-columns:none;overflow-x:auto;padding-bottom:6px}#gate main{min-height:100vh;display:flex;flex-direction:column;justify-content:center}#gate h1{font-size:clamp(40px,11vw,60px)}#gate .bands i{width:20px;height:64px}.btn{display:inline-block;cursor:pointer;min-height:44px;line-height:26px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 16px;font-weight:700}.msgs{height:55vh;overflow-y:auto;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;display:flex;flex-direction:column;gap:6px}.bub{max-width:80%;padding:8px 12px;border-radius:16px;overflow-wrap:anywhere}.bub.me{align-self:flex-end;background:var(--acc);color:var(--bg);border-bottom-right-radius:4px}.bub.th{align-self:flex-start;background:var(--accs);border-bottom-left-radius:4px}.bub small{display:block;opacity:.8;font-size:11px;text-align:right}.bub img{max-width:100%;border-radius:10px;display:block;margin-bottom:4px;cursor:zoom-in}.bub .x{color:inherit;min-height:24px;padding:0 4px}.cmp{display:flex;gap:8px;align-items:center}.cmp input[name=t]{flex:1}.cv{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:6px 0}.dot{background:#d33b2c;color:#fff;border-radius:99px;min-width:22px;text-align:center;font-size:13px;font-weight:700;padding:0 6px}.ph{width:100%;border-radius:12px;display:block;cursor:zoom-in}#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:20;padding:16px}#lb[hidden]{display:none}#lb img{max-width:100%;max-height:90vh;border-radius:12px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+#toast.on{opacity:1}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;max-width:860px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* RESPONSIVE RULES: keep these at the very end of the style section */
+@media (max-width:360px){#nav button{font-size:11px}#nav button span:first-child{font-size:20px}.sq{font-size:12px;min-height:76px}h1{font-size:28px}h2{font-size:24px}}
+@media (max-height:480px) and (orientation:landscape){#nav button{min-height:44px;flex-direction:row;gap:6px;justify-content:center}main{padding-bottom:90px}}
+@media (min-width:900px){#shell{padding-left:220px}nav#nav{top:0;bottom:0;left:0;right:auto;width:220px;max-width:none;margin:0;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;padding:24px 12px;border:none;border-right:1px solid var(--line);border-radius:0;box-shadow:none;overflow-y:auto}#nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;min-height:48px;padding:8px 14px}#nav button span:first-child{font-size:20px}#nav .sec{display:flex}#nav [data-v=more]{display:none}main{padding-bottom:60px}#toast{bottom:24px;left:calc(50% + 110px)}}
+</style>
+</head>
+<body>
+<div id="gate" hidden><main>
+<h1>CompEng Y1 Hub</h1>
+<div class="bands" aria-hidden="true"><i style="background:#7b4a2d"></i><i style="background:#d33b2c"></i><i style="background:#f08a24"></i><i style="background:#f2c91d"></i><i style="background:#2f9e5a"></i><i style="background:#2f6fd0"></i><i style="background:#8a4fc7"></i></div>
+<p class="note">Year 1 Computer Engineering · College of Science and Technology, Gikondo Campus</p>
+<form class="panel" id="login"><label>Who are you?<select id="who"></select></label><br><br><p id="hint" class="note"></p><label id="setupf" hidden>Setup code from Kelly<input id="setup" autocomplete="off" autocapitalize="characters" placeholder="For example K7M2QX"></label><label><span id="pinl">Your PIN</span><input id="pin" type="password" autocomplete="current-password" required></label><label id="claim" hidden>Repeat your PIN<input id="pin2" type="password" autocomplete="new-password"></label><p id="err" role="alert" style="color:#c0392b;font-weight:700;margin:10px 0 0"></p><br><button class="p" type="submit">Enter the hub</button></form>
+</main></div>
+<div id="shell" hidden>
+<div class="top"><span class="who"><span id="me-av"></span><b id="me-name"></b></span><span><button id="theme" aria-label="Switch dark or light mode"><span aria-hidden="true">🌓</span><span class="bl">Theme</span></button> <button id="out" aria-label="Leave"><span aria-hidden="true">🚪</span><span class="bl">Leave</span></button></span></div>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="app"></main>
+<p class="note" style="text-align:center;padding:0 16px 40px">Made by first-year Computer Engineering students · Unofficial student project. Be kind, share only what you are comfortable with.</p>
+</div>
+<div id="lb" hidden role="dialog" aria-label="Photo viewer" onclick="this.hidden=true"></div>
+<div id="toast" role="status"></div>
+<script>
+/* ===== SETTINGS: change these ===== */
+const SB_URL="", SB_KEY="";          // paste Supabase URL and anon key here to share data across phones
+const ADMIN="Mugisha Kelly";
+/* ================================== */
+const NAMES=["Mugisha Kelly","ABAHUJE Didier","Angelo Ishimwe","Benny","Clarisse Bitangaza","Damour Umwari","Elissa Iradukunda","Gad Didier","GIHOZO Rwema Aime Prince","Gusenga Plaisir","HAKIZIMANA Jean Baptiste","Hope IRAKOZE","IGIHOZO Mechaque Prions Dieu","Ineza Regis","INEZAYE KAMANZI Jimy","IRABARUTA Frank","IRADUKUNDA Thierry","Iragaba Neza Premice","Irumvag Romain","Ishimwe Shania Kevine","Ishimwe Umuhoza Fideline","Isimbi Nicole","IZERE Believe","Joseph MUGISHA","Kamikazi Kellia","Kevin Louange INEZA NTIRUSHWA","Kevine Dushime Ikuzwe","KWIZERA ENOCK","Legendary Alain","Mizero Hirwa Elyse","Mugisha Christian","MUNEZERO Thierry","Munezero Yanick","Ndikumana Evode","NINSIMA Racheal","Niyibizi Jean Baptiste","Niyitegeka Leandre","NIYOMUTABAZI Melissa Emmanuella","Niyonkuru Bonheur Placide","Noledy Barungi","Ntaganda Mugisha Ignace","Oreste B","Prince Daniel","Revelieu Ndacyayisenga","Roger Johnson Udahemuka","Samuel Uwayo","Sandrine Iradu","Theoneste Mukiza","Turinayo Emmanuel","Umuhoza Valentine","Utuje Igihozo","Uwituze Joyeuse","Valentin Habinshuti"];
+const MODS=[["Mathematics for Engineers I","Functions and limits, derivatives, integrals, complex numbers, matrices"],["Physics for Information Technology","Motion, electricity, magnetism, waves, semiconductor basics"],["IT Essentials","Hardware, operating systems, networking, troubleshooting"],["Computer Applications","Word processing, spreadsheets, presentations, internet"],["Electronics Workshop Technology","Safety, components, breadboards, multimeter, soldering"],["Citizenship and Transformative Education","Rights, responsibilities, values, leadership"],["English for General Purposes","Reading, writing, speaking, grammar"]];
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const ICE=["Which module are you most nervous about, and why?","What is your favourite food at campus or near it?","What made you choose Computer Engineering?","Which song gets you through a long study night?","What is one thing you want to build before graduating?","Morning person or night owl?","What is the funniest thing that happened to you this semester?"];
+const AW=["Best debugger","Most helpful","Never misses a class","Best snack sharer","Funniest in class","Future CEO"];
+const QZ=[["What is the derivative of x²?",["x","2x","x²","2"],1],["What is the unit of electrical resistance?",["Volt","Ohm","Watt","Farad"],1],["Binary 101 equals which decimal number?",["3","5","6","7"],1],["What does CPU stand for?",["Central Processing Unit","Computer Power Unit","Core Program Utility","Central Printing Unit"],0],["Which component stores electric charge?",["Resistor","Capacitor","Diode","Fuse"],1],["Ohm’s law says V equals…",["I ÷ R","I × R","R ÷ I","I + R"],1],["Which one is an input device?",["Monitor","Printer","Keyboard","Speaker"],2],["Which tool joins components with melted metal?",["Multimeter","Soldering iron","Oscilloscope","Breadboard"],1]];
+const EMO=["👏","❤️","😂","🔥"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("This device’s storage is full. Remove some photos or connect Supabase.");return false}}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const day=Math.floor(Date.now()/864e5),week=Math.floor(Date.now()/6048e5);
+const SB=SB_URL&&SB_KEY,H={apikey:SB_KEY,"Content-Type":"application/json",...(SB_KEY.startsWith("eyJ")?{Authorization:"Bearer "+SB_KEY}:{})};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)}
+const DB={
+async list(k){if(!SB)return ls.get("d:"+k,[]);try{const r=await fetch(SB_URL+"/rest/v1/items?kind=eq."+k+"&order=created_at.asc",{headers:H});const j=await r.json();return j.map(x=>({...x.data,id:x.id,_t:x.created_at}))}catch(e){DB.bad=1;toast("Can’t reach the server. Check your internet and try again.");return[]}},
+async put(k,id,d){if(!SB){const a=ls.get("d:"+k,[]),i=a.findIndex(x=>x.id===id),o={...d,id,_t:new Date().toISOString()};i>-1?a[i]=o:a.push(o);ls.set("d:"+k,a);return}
+try{const r=await fetch(SB_URL+"/rest/v1/items",{method:"POST",headers:{...H,Prefer:"resolution=merge-duplicates"},body:JSON.stringify({id,kind:k,data:d})});if(!r.ok)toast("Could not save. Check the Supabase setup steps.")}catch(e){toast("Could not save. Check your internet and try again.")}},
+async del(k,id){if(!SB){ls.set("d:"+k,ls.get("d:"+k,[]).filter(x=>x.id!==id));return}
+try{await fetch(SB_URL+"/rest/v1/items?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:H})}catch(e){toast("Could not remove. Try again.")}}};
+const opts=(ex)=>NAMES.filter(n=>n!==ex).map(n=>`<option>${esc(n)}</option>`).join("");
+let me=ls.get("me",null),cur="home",qz=null,gs=null,gsc=0;
+const V={};
+const PRI=[["home","🏠","Home"],["chat","💬","Chat"],["meet","🤝","Meet"],["album","📸","Album"],["more","☰","More"]],ICO={games:"🎮",polls:"📊",awards:"🏆",wall:"💌",notes:"📚",people:"👥",study:"📖"};
+const TABS=[["home","Home"],["games","Games"],["meet","Meet up"],["chat","Chat"],["polls","Polls"],["awards","Awards"],["wall","Shout-outs"],["album","Album"],["notes","Notes"],["people","People"],["study","Study"]];
+const POLLS=[["Would you rather debug code for 3 hours or solder 50 joints?","Debug code","Solder joints"],["Would you rather study at dawn or at midnight?","Dawn","Midnight"],["Would you rather have unlimited Wi-Fi or unlimited battery?","Unlimited Wi-Fi","Unlimited battery"],["Would you rather learn Python first or C++ first?","Python","C++"],["Would you rather have a free lunch daily or a free laptop yearly?","Free lunch","Free laptop"],["Would you rather work alone or in a team?","Alone","Team"]];
+/* Badge = [key, icon, name, how to earn, count function, target]. Change targets here. */
+const BADGES=[["welcomer","👋","Welcomer","Say hi to 1 classmate in People",s=>s.waves,1],["ice","🧊","Icebreaker Champion","Say hi to 10 classmates",s=>s.waves,10],["team","🤝","Team Player","Vote in 3 polls",s=>s.polls,3],["helper","🛟","Helper","Post shout-outs or reactions, 5 in total",s=>s.help,5],["prof","🪪","Profile Pro","Fill in part of your profile",s=>s.prof,1],["conn","🔗","Connector","Meet 5 classmates in person",s=>s.meets,5],["bingo","🎯","Bingo!","Complete a line on Meet bingo",s=>s.bingo,1]];
+async function getStats(u){const [w,p,wl,r,pr,mt]=await Promise.all(["wave","poll","wall","react","prof","meet"].map(k=>DB.list(k)));
+return{meets:new Set(mt.filter(x=>x.by===u).map(x=>x.to)).size,bingo:bingoRows(mt.filter(x=>x.by===u)),waves:w.filter(x=>x.by===u).length,polls:p.filter(x=>x.by===u).length,help:wl.filter(x=>x.from===u).length+r.filter(x=>x.by===u).length,prof:pr.some(x=>x.name===u&&(x.nick||x.town||x.hobby||x.ask))?1:0}}
+const earnedNow=s=>BADGES.filter(b=>b[4](s)>=b[5]).map(b=>b[0]);
+/* Saves earned badges (kept even if an interaction is later removed) and announces new ones */
+async function syncBadges(){if(!me)return;const s=await getStats(me),now=earnedNow(s),old=(await DB.list("badge")).find(x=>x.id==="badge:"+me),had=old?old.list:[],fresh=now.filter(k=>!had.includes(k));
+if(fresh.length){await DB.put("badge","badge:"+me,{name:me,list:[...new Set([...had,...now])]});const b=BADGES.find(x=>x[0]===fresh[0]);toast("New badge: "+b[2]+" "+b[1])}}
+const badgeGrid=(s,list)=>`<div class="bd">`+BADGES.map(b=>{const v=Math.min(b[4](s),b[5]),on=list.includes(b[0]);return `<div class="b${on?" on":""}"><span class="ic" aria-hidden="true">${b[1]}</span><b>${b[2]}</b><br><span class="note">${on?"Earned":b[3]}</span><div class="bar" aria-hidden="true"><div style="width:${v/b[5]*100}%"></div></div><span class="note">${v} of ${b[5]}</span></div>`}).join("")+`</div>`;
+
+/* ---- Home ---- */
+V.home=async()=>{const st=await getStats(me);
+const ans=(await DB.list("ice")).filter(a=>a.day===day);
+let s=day*7+week;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+const sh=[...NAMES];for(let i=sh.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[sh[i],sh[j]]=[sh[j],sh[i]]}
+const i=sh.indexOf(me);let b=i%2===0?sh[i+1]:sh[i-1];if(!b)b=sh[i-1];
+const starts=["Ask what made them pick this course.","Swap one study tip.","Share your favourite campus snack.","Plan a 20-minute study session together."];
+return `<div class="hero"><div class="bands" aria-hidden="true"><i style="background:#7b4a2d"></i><i style="background:#d33b2c"></i><i style="background:#f08a24"></i><i style="background:#f2c91d"></i><i style="background:#2f9e5a"></i><i style="background:#2f6fd0"></i><i style="background:#8a4fc7"></i></div><h1>Hello, ${esc(me)}</h1><p>Computer Engineering · Year 1 · Semester 1</p><div class="stats"><div><b>${st.meets}</b><span>classmates met</span></div><div><b>${st.waves}</b><span>hellos sent</span></div><div><b>${earnedNow(st).length}</b><span>badges</span></div></div></div>
+<div class="tiles"><button class="tile" data-x="go" data-id="meet"><span aria-hidden="true">🤝</span><b>Meet up</b><span class="note">Your code and bingo</span></button><button class="tile" data-x="go" data-id="chat"><span aria-hidden="true">💬</span><b>Chat</b><span class="note">Message a classmate</span></button><button class="tile" data-x="go" data-id="games"><span aria-hidden="true">🎮</span><b>Games</b><span class="note">Quiz and guessing</span></button><button class="tile" data-x="go" data-id="album"><span aria-hidden="true">📸</span><b>Album</b><span class="note">Class photos</span></button></div>
+<div class="panel"><h3>This week’s Coffee Buddy</h3><div class="who">${av(b)}<div><b>${esc(b)}</b><br><span class="note">${starts[week%4]}</span></div></div></div>
+<div class="panel"><h3>Today’s icebreaker</h3><p><b>${ICE[day%ICE.length]}</b></p>
+<form data-form="ice" class="row"><input name="t" required maxlength="140" placeholder="Your answer" aria-label="Your answer"><button class="p">Post answer</button></form>
+${ans.length?ans.slice(-8).reverse().map(a=>`<p><b>${esc(a.n)}:</b> ${esc(a.t)}</p>`).join(""):'<p class="empty">No answers yet. Be the first.</p>'}</div>`};
+
+/* ---- Games ---- */
+V.games=async()=>{
+let h=`<h2>Games</h2><div class="panel"><h3>Brain Blitz</h3>`;
+if(!qz){const sc=(await DB.list("score")).sort((a,b)=>b.best-a.best).slice(0,3);
+h+=`<p>Five quick questions from your first-year modules.</p><button class="p" data-act="qstart">Start</button>`+(sc.length?`<p class="note">Top players: ${sc.map(x=>esc(x.name)+" "+x.best+"/5").join(" · ")}</p>`:"")}
+else if(qz.i>=5)h+=`<p><b>You scored ${qz.s} out of 5.</b></p><button class="p" data-act="qstart">Play again</button>`;
+else{const q=qz.l[qz.i];h+=`<p class="note">Question ${qz.i+1} of 5</p><p><b>${q[0]}</b></p>`+q[1].map((o,i)=>`<button class="opt" data-act="qans" data-i="${i}">${esc(o)}</button>`).join("")}
+h+=`</div><div class="panel"><h3>Guess the classmate</h3>`;
+const P=(await DB.list("prof")).filter(p=>p.hobby||p.ask);
+if(P.length<4)h+=`<p class="empty">This game needs 4 classmates with a filled profile. ${P.length} so far. Fill yours in People.</p>`;
+else{if(!gs){const T=P.filter(p=>p.name!==me),t=T[Math.floor(Math.random()*T.length)];
+const o=[t.name];while(o.length<4){const n=NAMES[Math.floor(Math.random()*NAMES.length)];if(!o.includes(n))o.push(n)}
+o.sort(()=>Math.random()-.5);gs={t:t.name,c:t.hobby&&(!t.ask||Math.random()<.5)?"My hobby is "+t.hobby:"Ask me about "+t.ask,o,a:null}}
+h+=`<p><b>“${esc(gs.c)}”</b></p><p class="note">Who is this? Score: ${gsc}</p>`+gs.o.map(n=>`<button class="opt" data-act="gans" data-n="${esc(n)}" ${gs.a?"disabled":""}>${esc(n)}</button>`).join("");
+if(gs.a)h+=`<p><b>${gs.a===gs.t?"Correct!":"Not quite. It was "+esc(gs.t)+"."}</b></p><button class="p" data-act="gnext">Next</button>`}
+return h+"</div>"};
+
+/* ---- Awards ---- */
+V.awards=async()=>{
+const v=(await DB.list("vote")).filter(x=>x.w===week);
+return `<h2>Class awards</h2><p class="note">New round every week. You can change your vote, but not vote for yourself.</p>`+AW.map((a,i)=>{
+const mine=v.find(x=>x.a===i&&x.by===me),t={};v.filter(x=>x.a===i).forEach(x=>t[x.f]=(t[x.f]||0)+1);
+const top=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,3),mx=top.length?top[0][1]:1;
+return `<div class="panel"><h3>🏆 ${a}</h3><form data-form="vote" data-i="${i}" class="row"><select name="f" aria-label="Choose a classmate">${opts(me)}</select><button class="p">${mine?"Change vote":"Vote"}</button></form>
+${mine?`<p class="note">Your vote: ${esc(mine.f)}</p>`:""}${top.map(([n,c])=>`<div class="who" style="margin:6px 0"><span style="flex:1">${esc(n)}</span><b>${c}</b></div><div class="bar"><div style="width:${c/mx*100}%"></div></div>`).join("")||'<p class="empty">No votes yet.</p>'}</div>`}).join("")};
+
+/* ---- Wall ---- */
+V.wall=async()=>{
+const [P,R]=await Promise.all([DB.list("wall"),DB.list("react")]);
+return `<h2>Shout-out wall</h2><p class="note">Thank or celebrate a classmate. Your name shows on every post.</p>
+<form class="panel" data-form="wall"><label>To<select name="to">${opts(me)}</select></label><label>Message<textarea name="t" required maxlength="200" rows="2" placeholder="Thanks for explaining the maths homework!"></textarea></label><br><button class="p">Post shout-out</button></form>`+
+(P.length?P.slice().reverse().slice(0,30).map(p=>`<div class="panel"><b>${esc(p.from)}</b> → <b>${esc(p.to)}</b>${me===p.from||me===ADMIN?` <button class="x" data-act="wdel" data-id="${p.id}" aria-label="Delete post">Delete</button>`:""}<p>${esc(p.t)}</p><div class="rx">${EMO.map(e=>{const c=R.filter(r=>r.p===p.id&&r.e===e),on=c.some(r=>r.by===me);return `<button class="${on?"on":""}" data-act="rx" data-id="${p.id}" data-e="${e}" aria-pressed="${on}">${e} ${c.length||""}</button>`}).join("")}</div></div>`).join(""):'<p class="empty">No shout-outs yet. Post the first one.</p>')};
+
+/* ---- Pictures, chat, album, notes. Files are stored as text inside the same table (keep them small) ---- */
+let PIC={},peer=null,tick=0,unr=-1;
+/* Roster: students the admin adds later are saved in the database and join the built-in list */
+async function loadRoster(){const r=await DB.list("student");r.forEach(s=>{if(!NAMES.includes(s.name))NAMES.push(s.name)})}
+const adminRoster=l=>`<form class="panel" data-f2="stu"><h3>Add students (admin)</h3><p class="note">Type one full name per line. They can enter the hub straight away by choosing their name on the first screen.</p><textarea name="n" rows="4" required placeholder="Jane DOE&#10;John Smith"></textarea><br><br><button class="p">Add to class</button>${l.length?`<p class="note"><b>Added by you:</b></p>`+l.map(s=>`<p>${esc(s.name)} <button type="button" class="x" data-x="sdel" data-id="${s.id}" data-n="${esc(s.name)}">Remove</button></p>`).join(""):""}</form>`;
+async function loadPics(){const [p]=await Promise.all([DB.list("pic"),loadRoster()]);PIC={};p.forEach(x=>PIC[x.name]=x.img)}
+const av=n=>PIC[n]?`<img class="av" src="${PIC[n]}" alt="${esc(n)}">`:`<span class="av">${esc(n[0])}</span>`;
+const hm=ts=>new Date(ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+const readF=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>ok(r.result);r.readAsDataURL(f)});
+const shrink=(f,max,sq)=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{let w=i.width,h=i.height,sx=0,sy=0,sw=w,sh=h;if(sq){const m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;sw=sh=w=h=m}const k=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext("2d").drawImage(i,sx,sy,sw,sh,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.72))};i.src=r.result};r.readAsDataURL(f)});
+/* Chat: a message is seen when the other person opened the thread after it was sent */
+async function thread(){const [M,S]=await Promise.all([DB.list("msg"),DB.list("seen")]);
+const L=M.filter(x=>(x.from===me&&x.to===peer)||(x.from===peer&&x.to===me)).sort((a,b)=>a.ts-b.ts);
+const ps=S.find(x=>x.id==="seen:"+peer+":"+me),pt=ps?ps.ts:0,mine=S.find(x=>x.id==="seen:"+me+":"+peer),mt=mine?mine.ts:0;
+if(L.some(x=>x.from===peer&&x.ts>mt))await DB.put("seen","seen:"+me+":"+peer,{by:me,peer,ts:Date.now()});
+return{n:L.length+"-"+pt,html:L.length?L.map(x=>{const m=x.from===me;return `<div class="bub ${m?"me":"th"}">${x.img?`<img src="${x.img}" alt="Photo" data-x="lb">`:""}${x.text?`<span>${esc(x.text)}</span>`:""}<small>${hm(x.ts)}${m?(x.ts<=pt?" ✓✓":" ✓"):""}${m?` <button class="x" data-x="mdel" data-id="${x.id}" aria-label="Delete message">🗑</button>`:""}</small></div>`}).join(""):'<p class="empty">No messages yet. Say hi 👋</p>'}}
+V.chat=async()=>{await loadPics();
+if(peer){const t=await thread();return `<div class="who"><button data-x="cback" aria-label="Back to chats">←</button>${av(peer)}<h2 style="margin:0">${esc(peer)}</h2></div><div class="msgs" data-h="${t.n}" aria-live="polite">${t.html}</div><form data-f2="msg" class="cmp"><label class="btn" aria-label="Send a photo">📷<input type="file" accept="image/*" data-up="chatimg" hidden></label><input name="t" maxlength="500" autocomplete="off" placeholder="Message" aria-label="Message"><button class="p">Send</button></form>`}
+const [M,S]=await Promise.all([DB.list("msg"),DB.list("seen")]),cv={};
+M.filter(x=>x.from===me||x.to===me).forEach(x=>{const o=x.from===me?x.to:x.from;if(!cv[o]||cv[o].ts<x.ts)cv[o]=x});
+const sa=o=>((S.find(y=>y.id==="seen:"+me+":"+o)||{}).ts||0);
+const rows=Object.entries(cv).sort((a,b)=>b[1].ts-a[1].ts).map(([o,x])=>{const u=M.filter(y=>y.from===o&&y.to===me&&y.ts>sa(o)).length;return `<button class="cv" data-x="copen" data-n="${esc(o)}">${av(o)}<span style="flex:1"><b>${esc(o)}</b><br><span class="note">${x.from===me?"You: ":""}${x.img&&!x.text?"📷 Photo":esc((x.text||"").slice(0,40))}</span></span><span class="note">${hm(x.ts)}</span>${u?`<span class="dot">${u}</span>`:""}</button>`}).join("");
+return `<h2>Chats</h2><p class="note">One-to-one messages with a classmate. Be kind. Do not share passwords or private secrets, because these messages are not fully private.</p><div class="row"><select id="newc" aria-label="Start a chat with">${opts(me)}</select><button class="p" data-x="cnew">New chat</button></div>${rows||'<p class="empty">No chats yet. Choose a classmate above and say hi.</p>'}`};
+V.album=async()=>{await loadPics();const [P,Lk]=await Promise.all([DB.list("photo"),DB.list("like")]);
+return `<h2>Class album</h2><p class="note">Share photos of the class. Only post pictures that classmates are happy to be in.</p><form data-f2="photo" class="panel row"><input name="c" maxlength="80" placeholder="Caption (optional)" aria-label="Caption"><label class="btn">📷 Add photo<input type="file" accept="image/*" data-up="photo" hidden></label></form><div class="grid">${P.length?P.slice().reverse().map(p=>{const l=Lk.filter(x=>x.p===p.id),on=l.some(x=>x.by===me);return `<div class="panel"><img class="ph" src="${p.img}" alt="${esc(p.c||"Class photo")}" data-x="lb"><p>${esc(p.c)}</p><p class="note">by ${esc(p.by)}</p><button class="${on?"on":""}" data-x="like" data-id="${p.id}" aria-pressed="${on}">❤️ ${l.length||""}</button>${p.by===me||me===ADMIN?` <button class="x" data-x="pdel" data-id="${p.id}">Delete</button>`:""}</div>`}).join(""):'<p class="empty">No photos yet. Add the first one!</p>'}</div>`};
+V.notes=async()=>{const N=await DB.list("note"),mo=MODS.map((m,i)=>`<option value="${i}">${esc(m[0])}</option>`).join("");
+return `<h2>Module notes</h2><p class="note">Notes shared by the class admin: documents, PDFs and pictures.</p>`+(me===ADMIN?`<form data-f2="note" class="panel"><h3>Add notes (admin)</h3><div class="row"><select name="m" aria-label="Module">${mo}</select><input name="t" required maxlength="80" placeholder="Title, e.g. Week 2 slides"><input name="l" placeholder="Or paste a link (Google Drive)"></div><input name="f" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,image/*" aria-label="File"><p class="note">Files up to 2 MB. For bigger files, paste a link instead.</p><button class="p">Upload</button></form>`:"")+MODS.map((m,i)=>{const l=N.filter(n=>n.m===i);return `<div class="panel"><h3>${esc(m[0])}</h3>${l.length?l.map(n=>`<p>${n.type&&n.type.startsWith("image/")?`<img class="ph" style="max-width:160px" src="${n.data}" alt="${esc(n.t)}" data-x="lb"><br>`:""}<b>${esc(n.t)}</b> ${n.data?`<a href="${n.data}" download="${esc(n.name)}">Download (${Math.ceil(n.size/1024)} KB)</a>`:""}${n.l?` <a href="${esc(n.l)}" target="_blank" rel="noopener">Open link</a>`:""}${me===ADMIN?` <button class="x" data-x="ndel" data-id="${n.id}">Remove</button>`:""}</p>`).join(""):'<p class="empty">No notes yet.</p>'}</div>`}).join("")};
+document.addEventListener("submit",async e=>{const f=e.target,k=f.dataset.f2;if(!k)return;e.preventDefault();const d=Object.fromEntries(new FormData(f));
+if(k==="stu"){const names=d.n.split("\n").map(s=>s.split(" ").filter(Boolean).join(" ")).filter(Boolean);let add=0;for(const n of names){if(n.length>60||NAMES.some(x=>x.toLowerCase()===n.toLowerCase()))continue;await DB.put("student","stu:"+n.toLowerCase(),{name:n});NAMES.push(n);add++}toast(add?add+" student"+(add>1?"s":"")+" added":"No new names added. They may already be in the class.");go("people")}
+if(k==="msg"){const t=(d.t||"").trim();if(!t)return;await DB.put("msg",uid(),{from:me,to:peer,text:t,ts:Date.now()});go("chat")}
+if(k==="note"){const l=(d.l||"").trim(),fl=f.elements.f.files[0];if(!fl&&!l){toast("Choose a file or paste a link.");return}if(l&&!/^https?:/i.test(l)){toast("The link must start with http or https.");return}if(fl&&fl.size>2097152){toast("That file is over 2 MB. Paste a link instead.");return}
+toast("Uploading…");await DB.put("note",uid(),{m:+d.m,t:d.t,l,by:me,...(fl?{name:fl.name,type:fl.type,size:fl.size,data:await readF(fl)}:{})});toast("Notes added");go("notes")}});
+document.addEventListener("change",async e=>{const i=e.target,u=i.dataset.up;if(!u||!i.files[0])return;const fl=i.files[0];
+if(!fl.type.startsWith("image/")){toast("Please choose a picture.");return}
+try{toast("Uploading…");
+if(u==="pic"){await DB.put("pic","pic:"+me,{name:me,img:await shrink(fl,160,true)});await loadPics();$("#me-av").innerHTML=av(me);toast("Profile picture saved");go("people")}
+if(u==="chatimg"){await DB.put("msg",uid(),{from:me,to:peer,img:await shrink(fl,640),ts:Date.now()});go("chat")}
+if(u==="photo"){const c=document.querySelector("[data-f2=photo] [name=c]");await DB.put("photo",uid(),{img:await shrink(fl,900),c:c?c.value.trim():"",by:me});toast("Photo added");go("album")}
+}catch(err){toast("Could not read that picture. Try another.")}i.value=""});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-x]");if(!b)return;const x=b.dataset.x,id=b.dataset.id;
+if(x==="go")go(id);
+if(x==="mkcodes"){const C=await DB.list("cred"),cl=new Set(C.map(y=>y.name)),L=[];toast("Creating codes…");for(const n of NAMES){if(n===ADMIN||cl.has(n))continue;const c=rnd(6),s=rnd(12);await DB.put("invite","inv:"+n,{name:n,salt:s,hash:await hashPin(c,s)});L.push(n+" : "+c)}CODES=L.join("\n");toast(L.length+" codes created");go("people")}
+if(x==="rescode"){const n=$("#rsel").value,c=rnd(6),s=rnd(12);await DB.del("cred","cred:"+n);await DB.put("invite","inv:"+n,{name:n,salt:s,hash:await hashPin(c,s)});CODES=n+" : "+c;toast("New setup code for "+n);go("people")}
+if(x==="sdel"){await DB.del("student",id);const i=NAMES.indexOf(b.dataset.n);if(i>-1)NAMES.splice(i,1);toast("Student removed");go("people")}
+if(x==="copen"){peer=b.dataset.n;go("chat")}
+if(x==="cnew"){peer=$("#newc").value;go("chat")}
+if(x==="cback"){peer=null;go("chat")}
+if(x==="mdel"){await DB.del("msg",id);go("chat")}
+if(x==="like"){const k="like:"+id+":"+me,ex=(await DB.list("like")).some(y=>y.id===k);ex?await DB.del("like",k):await DB.put("like",k,{p:id,by:me});go("album")}
+if(x==="pdel"){await DB.del("photo",id);toast("Photo removed");go("album")}
+if(x==="ndel"){await DB.del("note",id);toast("Notes removed");go("notes")}
+if(x==="lb"){const o=$("#lb");o.innerHTML=`<img src="${b.src}" alt="Enlarged photo">`;o.hidden=false}});
+/* Live updates: refresh the open chat every 10s; check for unread messages every 40s elsewhere */
+setInterval(async()=>{tick++;if(!me||document.hidden)return;const inChat=cur==="chat"&&peer;if(!inChat&&tick%4)return;
+const [M,S]=await Promise.all([DB.list("msg"),DB.list("seen")]),n=M.filter(x=>x.to===me&&x.ts>((S.find(y=>y.id==="seen:"+me+":"+x.from)||{}).ts||0)).length,cb=document.querySelector("#nav [data-v=chat]");
+if(cb)cb.querySelector(".lbl").textContent=n?"Chat ("+n+")":"Chat";if(unr>=0&&n>unr&&!inChat)toast("New message 💬");unr=n;
+if(inChat){const t=await thread(),m=$(".msgs");if(m&&m.dataset.h!==t.n){m.innerHTML=t.html;m.dataset.h=t.n;m.scrollTop=m.scrollHeight}}},10000);
+
+V.more=async()=>`<h2>More</h2><div class="tiles">${TABS.filter(t=>!PRI.some(p=>p[0]===t[0])).map(t=>`<button class="tile" data-x="go" data-id="${t[0]}"><span aria-hidden="true">${ICO[t[0]]}</span><b>${t[1]}</b></button>`).join("")}</div>`;
+/* ---- Sign-in: each student has a personal PIN (stored only as a salted hash). First sign-in needs a setup code from the admin ---- */
+const enc=new TextEncoder(),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function hashPin(pin,salt){const k=await crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveBits"]);return hex(await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:100000,hash:"SHA-256"},k,256))}
+const rnd=n=>{const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789";return[...crypto.getRandomValues(new Uint8Array(n))].map(x=>a[x%a.length]).join("")};
+let bad=0,lockT=0,CODES="";
+async function fieldsFor(){const n=$("#who").value,C=await DB.list("cred"),cl=C.some(x=>x.id==="cred:"+n);$("#claim").hidden=cl;$("#setupf").hidden=cl||n===ADMIN;$("#pinl").textContent=cl?"Your PIN":"Choose your PIN (at least 6 characters)";$("#hint").textContent=cl?"":(n===ADMIN?"Admin first sign-in: choose a PIN only you know.":"First time here? Enter the personal setup code Kelly gave you, then choose a PIN only you know.")}
+$("#who").onchange=fieldsFor;
+const accessPanel=C=>{const cl=new Set(C.map(x=>x.name)),un=NAMES.filter(n=>n!==ADMIN&&!cl.has(n));
+return `<div class="panel"><h3>Student access (admin)</h3><p class="note"><b>${NAMES.filter(n=>cl.has(n)).length}</b> of ${NAMES.length} students have set their PIN. Each student needs a personal setup code for their first sign-in. Send each code privately, never in the class group.</p><button class="p" data-x="mkcodes" ${un.length?"":"disabled"}>Create setup codes for ${un.length} students</button>${CODES?`<p class="note">Copy these now. They are not shown again.</p><textarea readonly rows="8" aria-label="Setup codes">${esc(CODES)}</textarea>`:""}<details><summary>Forgot a PIN? Reset one student</summary><div class="row"><select id="rsel" aria-label="Student">${opts(ADMIN)}</select><button data-x="rescode">New setup code</button></div></details></div>`};
+
+/* ---- Meet up: daily codes prove you met face to face ---- */
+const SQ=["Likes the same music as you","Comes from your province","Loves football","Already codes in Python","Speaks 3 languages","Shares your birthday month","Is a morning person","Loves cooking","Has a funny nickname"];
+const LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const bingoRows=r=>{const f=new Set(r.map(x=>x.sq));return LN.filter(l=>l.every(i=>f.has(i))).length};
+function codes(){const m={},o={};NAMES.forEach(n=>{let h=day*7919;for(const c of n)h=(h*31+c.charCodeAt(0))%1000003;let k=10000+h%90000;while(m[k])k++;m[k]=n;o[n]=k});return{byCode:m,byName:o}}
+V.meet=async()=>{const [M,HG,JN]=await Promise.all([DB.list("meet"),DB.list("hang"),DB.list("join")]);
+const cd=codes(),mine=M.filter(x=>x.by===me),f={};mine.forEach(x=>f[x.sq]=x);
+const rows=bingoRows(mine),ppl=new Set(mine.map(x=>x.to)).size,all=new Set(M.map(x=>[x.by,x.to].sort().join("|"))).size;
+return `<h2>Meet up</h2><p class="note">Real friendships start face to face. Put your phone down and say hello.</p>
+<div class="panel"><h3>Your meet code today</h3><p style="font-size:40px;font-weight:800;letter-spacing:6px;margin:4px 0">${cd.byName[me]}</p><p class="note">Show this to a classmate in person. It changes every day, so others can only get it by meeting you.</p><p><b>${ppl}</b> classmates met · <b>${rows}</b> bingo ${rows===1?"line":"lines"} · class total: <b>${all}</b> meet-ups</p></div>
+<div class="panel"><h3>Meet bingo</h3><p class="note">Find someone who… Tap a square, then type the code on their screen. Every square needs a different person.</p><div class="grid3">${SQ.map((s,i)=>`<button class="sq${f[i]?" on":""}" data-act="sq" data-i="${i}">${s}${f[i]?`<br><b>${esc(f[i].to)}</b>`:""}</button>`).join("")}</div>
+<form data-form="meet" class="row"><select name="sq" id="sqsel" aria-label="Square">${SQ.map((s,i)=>`<option value="${i}">${s}</option>`).join("")}</select><input name="c" required inputmode="numeric" placeholder="Their code today" aria-label="Their code"><button class="p">Log meet-up</button></form></div>
+<div class="panel"><h3>Hang-outs</h3><p class="note">Post a plan and others tap “I’m in”. Study sessions, football, lunch, anything.</p>
+<form data-form="hang" class="row"><input name="t" required maxlength="60" placeholder="What? e.g. Maths study session"><input name="p" required maxlength="40" placeholder="Where? e.g. Library"><input name="w" required maxlength="40" placeholder="When? e.g. Sat 3pm"><input name="s" type="number" min="2" max="30" placeholder="Spots (optional)"><button class="p">Post plan</button></form>
+${HG.length?HG.slice().reverse().map(x=>{const j=JN.filter(y=>y.h===x.id),on=j.some(y=>y.by===me),full=j.length>=x.spots&&!on;return `<div class="panel"><b>${esc(x.t)}</b>${rem("hang",x)}<br><span class="note">${esc(x.place)} · ${esc(x.when)} · by ${esc(x.by)}</span><p class="note">${j.length} of ${x.spots} going${j.length?": "+j.map(y=>esc(y.by)).join(", "):""}</p><button class="${on?"":"p"}" data-act="join" data-id="${x.id}" ${full?"disabled":""}>${on?"Leave":full?"Full":"I’m in"}</button></div>`}).join(""):'<p class="empty">No plans yet. Post the first one!</p>'}</div>`};
+
+/* ---- Polls ---- */
+V.polls=async()=>{const v=await DB.list("poll");
+return `<h2>Polls</h2><p class="note">Vote in 3 polls to earn the Team Player badge. You can change your vote.</p>`+POLLS.map((p,i)=>{const mine=v.find(x=>x.id==="poll:"+i+":"+me),n=[0,1].map(c=>v.filter(x=>x.p===i&&x.c===c).length),t=(n[0]+n[1])||1;
+return `<div class="panel"><h3>${p[0]}</h3>`+[0,1].map(c=>`<button class="opt" data-act="pv" data-p="${i}" data-c="${c}" aria-pressed="${!!mine&&mine.c===c}">${mine&&mine.c===c?"✓ ":""}${p[c+1]} · ${n[c]}</button><div class="bar" aria-hidden="true"><div style="width:${n[c]/t*100}%"></div></div>`).join("")+`</div>`}).join("")};
+
+/* ---- People ---- */
+V.people=async()=>{await loadPics();
+const [P,BG,WV,st]=await Promise.all([DB.list("prof"),DB.list("badge"),DB.list("wave"),getStats(me)]),m=P.find(p=>p.name===me)||{};
+const bl=n=>{const s=(BG.find(x=>x.name===n)||{list:[]}).list;return n===me?[...new Set([...s,...earnedNow(st)])]:s};
+const bi=n=>bl(n).map(k=>{const b=BADGES.find(x=>x[0]===k);return b?`<span title="${b[2]}" role="img" aria-label="${b[2]}">${b[1]}</span>`:""}).join(" ");
+return `<h2>People</h2>${me===ADMIN?adminRoster(await DB.list("student")):""}${me===ADMIN?accessPanel(await DB.list("cred")):""}<div class="panel"><h3>My profile</h3><div class="who" style="margin-bottom:10px">${av(me)}<label class="btn">Change profile picture<input type="file" accept="image/*" data-up="pic" hidden></label></div><p class="note">All optional. Only share what you are comfortable with. Your answers power the guessing game.</p>
+<form data-form="prof"><div class="row"><input name="nick" placeholder="Nickname" value="${esc(m.nick)}"><input name="town" placeholder="Hometown" value="${esc(m.town)}"><input name="hobby" placeholder="Hobby" value="${esc(m.hobby)}"><input name="ask" placeholder="Ask me about…" value="${esc(m.ask)}"></div><button class="p">Save profile</button></form></div>
+<div class="panel"><h3>My badges</h3><p class="note">Earn badges by joining in: say hi in People, vote in Polls, post shout-outs.</p>${badgeGrid(st,bl(me))}</div>
+<input id="q" placeholder="Search classmates" aria-label="Search classmates"><br><br><div class="grid" id="pl">${NAMES.map(n=>{const p=P.find(x=>x.name===n)||{};return `<div class="panel" data-n="${esc(n.toLowerCase())}"><div class="who">${av(n)}<div><b>${esc(n)}</b>${p.nick?`<br><span class="note">“${esc(p.nick)}”</span>`:""}</div></div><p class="note">${[p.town&&"From "+esc(p.town),p.hobby&&"Hobby: "+esc(p.hobby),p.ask&&"Ask me about "+esc(p.ask)].filter(Boolean).join("<br>")}</p><p class="mini">${bi(n)||'<span class="note">No badges yet</span>'}</p>${n===me?"":`<button data-act="wave" data-n="${esc(n)}" ${WV.some(w=>w.by===me&&w.to===n)?"disabled":""}>${WV.some(w=>w.by===me&&w.to===n)?"Said hi ✓":"👋 Say hi"}</button>`}</div>`}).join("")}</div>`};
+
+/* ---- Study ---- */
+const rem=(k,x)=>x.by===me||me===ADMIN?` <button class="x" data-act="del" data-k="${k}" data-id="${x.id}" aria-label="Remove">Remove</button>`:"";
+V.study=async()=>{
+const [D,C]=await Promise.all([DB.list("dl"),DB.list("cls")]);
+const mo=MODS.map((m,i)=>`<option value="${i}">${esc(m[0])}</option>`).join("");
+const t0=new Date();t0.setHours(0,0,0,0);
+return `<h2>Study</h2><div class="panel"><h3>Modules</h3>${MODS.map((m,i)=>`<details><summary>${esc(m[0])}</summary><p class="note">Typical topics: ${esc(m[1])}. Confirm with your syllabus.</p></details>`).join("")}</div>
+<div class="panel"><h3>Class deadlines</h3><form data-form="dl" class="row"><input name="t" required placeholder="e.g. Quiz 1"><select name="m">${mo}</select><input name="d" type="date" required><button class="p">Add</button></form>
+${D.length?D.sort((a,b)=>a.d<b.d?-1:1).map(x=>{const n=Math.round((new Date(x.d+"T00:00:00")-t0)/864e5);return `<p><b>${esc(x.t)}</b> · ${esc(MODS[x.m][0])}<br><span class="note">${esc(x.d)} · ${n<0?"passed":n===0?"today":n+" days left"}</span>${rem("dl",x)}</p>`}).join(""):'<p class="empty">No deadlines yet.</p>'}</div>
+<div class="panel"><h3>Class timetable</h3><form data-form="cls" class="row"><select name="day">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join("")}</select><select name="m">${mo}</select><input name="tm" type="time" required><input name="r" placeholder="Room"><button class="p">Add</button></form>
+${DAYS.map((d,i)=>{const l=C.filter(x=>x.day==i).sort((a,b)=>a.tm<b.tm?-1:1);return l.length?`<p><b>${d}</b></p>`+l.map(x=>`<p class="note">${esc(x.tm)} · ${esc(MODS[x.m][0])} ${x.r?"· "+esc(x.r):""}${rem("cls",x)}</p>`).join(""):""}).join("")||'<p class="empty">No classes yet.</p>'}</div>`};
+
+/* ---- shell ---- */
+async function go(v){cur=v;document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v||(b.dataset.v==="more"&&!PRI.some(t=>t[0]===v))));
+const a=$("#app");a.innerHTML='<p class="empty">Loading…</p>';a.innerHTML=await V[v]();syncBadges();const mg=$(".msgs");if(mg)mg.scrollTop=mg.scrollHeight;
+const q=$("#q");if(q)q.oninput=()=>document.querySelectorAll("#pl>div").forEach(c=>c.hidden=!c.dataset.n.includes(q.value.toLowerCase()))}
+function enter(){$("#gate").hidden=true;$("#shell").hidden=false;$("#me-av").innerHTML=av(me);$("#me-name").textContent=me;
+$("#nav").innerHTML=PRI.map(t=>`<button data-v="${t[0]}"><span aria-hidden="true">${t[1]}</span><span class="lbl">${t[2]}</span></button>`).join("")+TABS.filter(t=>!PRI.some(p=>p[0]===t[0])).map(t=>`<button class="sec" data-v="${t[0]}"><span aria-hidden="true">${ICO[t[0]]}</span><span class="lbl">${t[1]}</span></button>`).join("");loadPics().then(()=>{$("#me-av").innerHTML=av(me);go("home")})}
+$("#who").innerHTML=opts("");
+$("#login").onsubmit=async e=>{e.preventDefault();const n=$("#who").value,er=$("#err");er.textContent="";
+if(Date.now()<lockT){er.textContent="Too many wrong tries. Wait one minute and try again.";return}
+if(!window.crypto||!crypto.subtle){er.textContent="This browser cannot do secure sign-in. Open the site in Chrome or Safari.";return}
+DB.bad=0;const [C,I]=await Promise.all([DB.list("cred"),DB.list("invite")]);if(DB.bad){er.textContent="Can’t reach the server. Check your internet and try again.";return}
+const c=C.find(x=>x.id==="cred:"+n),pin=$("#pin").value;
+if(c){if(await hashPin(pin,c.salt)!==c.hash){if(++bad>=5){lockT=Date.now()+60000;bad=0}er.textContent="Wrong PIN. Try again.";return}}
+else{if(pin.length<6){er.textContent="Choose a PIN of at least 6 characters.";return}if(pin!==$("#pin2").value){er.textContent="The two PINs do not match.";return}
+if(n!==ADMIN){const iv=I.find(x=>x.id==="inv:"+n);if(!iv||await hashPin($("#setup").value.trim().toUpperCase(),iv.salt)!==iv.hash){if(++bad>=5){lockT=Date.now()+60000;bad=0}er.textContent="That setup code is not right. Ask Kelly for your personal code.";return}}
+const salt=rnd(12);await DB.put("cred","cred:"+n,{name:n,salt,hash:await hashPin(pin,salt)});if(n!==ADMIN)await DB.del("invite","inv:"+n)}
+bad=0;me=n;ls.set("me",n);ls.set("ok",n);enter()};
+$("#out").onclick=()=>{ls.set("me",null);ls.set("ok",null);location.reload()};
+$("#theme").onclick=()=>{const r=document.documentElement,n=getComputedStyle(r).colorScheme==="dark"?"light":"dark";r.dataset.theme=n;ls.set("th",n)};
+const th=ls.get("th",null);if(th)document.documentElement.dataset.theme=th;
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
+document.addEventListener("submit",async e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const d=Object.fromEntries(new FormData(f));
+if(k==="ice")await DB.put("ice","ice:"+day+":"+me,{day,n:me,t:d.t});
+if(k==="vote")await DB.put("vote","vote:"+week+":"+f.dataset.i+":"+me,{w:week,a:+f.dataset.i,f:d.f,by:me});
+if(k==="wall")await DB.put("wall",uid(),{from:me,to:d.to,t:d.t});
+if(k==="prof")await DB.put("prof","prof:"+me,{name:me,nick:d.nick,town:d.town,hobby:d.hobby,ask:d.ask});
+if(k==="dl")await DB.put("dl",uid(),{t:d.t,m:+d.m,d:d.d,by:me});
+if(k==="cls")await DB.put("cls",uid(),{day:+d.day,m:+d.m,tm:d.tm,r:d.r,by:me});
+if(k==="hang")await DB.put("hang",uid(),{t:d.t,place:d.p,when:d.w,spots:+d.s||5,by:me});
+if(k==="meet"){const who=codes().byCode[+d.c.trim()],M=(await DB.list("meet")).filter(x=>x.by===me);
+if(!who){toast("That code does not match anyone today. Check it with your classmate.");return}
+if(who===me){toast("That is your own code. Ask a classmate for theirs.");return}
+if(M.some(x=>x.to===who&&x.sq!=d.sq)){toast("You already used "+who+" on another square. Meet someone new!");return}
+const b4=bingoRows(M);await DB.put("meet","meet:"+me+":"+d.sq,{by:me,to:who,sq:+d.sq,day});
+toast(bingoRows([...M.filter(x=>x.sq!=d.sq),{sq:+d.sq}])>b4?"BINGO! 🎯 You met "+who:"Logged: you met "+who+" 👋");go(cur);return}
+toast({hang:"Hang-out posted",ice:"Answer posted",vote:"Vote saved",wall:"Shout-out posted",prof:"Profile saved",dl:"Deadline added",cls:"Class added"}[k]);go(cur)});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+if(a==="qstart"){qz={i:0,s:0,l:[...QZ].sort(()=>Math.random()-.5).slice(0,5)};go("games")}
+if(a==="qans"){const q=qz.l[qz.i],ok=+b.dataset.i===q[2];if(ok)qz.s++;toast(ok?"Correct!":"Not quite. Answer: "+q[1][q[2]]);qz.i++;
+if(qz.i>=5){const o=(await DB.list("score")).find(x=>x.id==="score:"+me);if(!o||o.best<qz.s)await DB.put("score","score:"+me,{name:me,best:qz.s})}go("games")}
+if(a==="gans"){gs.a=b.dataset.n;if(gs.a===gs.t)gsc++;go("games")}
+if(a==="gnext"){gs=null;go("games")}
+if(a==="wave"){await DB.put("wave","wave:"+me+":"+b.dataset.n,{by:me,to:b.dataset.n});toast("You said hi to "+b.dataset.n);go("people")}
+if(a==="pv"){await DB.put("poll","poll:"+b.dataset.p+":"+me,{p:+b.dataset.p,c:+b.dataset.c,by:me});toast("Vote saved");go("polls")}
+if(a==="sq"){const s=$("#sqsel");if(s){s.value=b.dataset.i;document.querySelector("[name=c]").focus()}}
+if(a==="join"){const id="join:"+b.dataset.id+":"+me,ex=(await DB.list("join")).some(x=>x.id===id);ex?await DB.del("join",id):await DB.put("join",id,{h:b.dataset.id,by:me});toast(ex?"You left the hang-out":"You’re in!");go("meet")}
+if(a==="wdel"){await DB.del("wall",b.dataset.id);toast("Post deleted");go("wall")}
+if(a==="del"){await DB.del(b.dataset.k,b.dataset.id);toast("Removed");go(cur)}
+if(a==="rx"){const id="r:"+b.dataset.id+":"+b.dataset.e+":"+me;const ex=(await DB.list("react")).some(r=>r.id===id);ex?await DB.del("react",id):await DB.put("react",id,{p:b.dataset.id,e:b.dataset.e,by:me});go("wall")}});
+loadRoster().then(()=>{$("#who").innerHTML=opts("");if(me&&NAMES.includes(me)&&ls.get("ok",null)===me)enter();else{$("#gate").hidden=false;fieldsFor()}});
+</script>
+</body>
+</html>
