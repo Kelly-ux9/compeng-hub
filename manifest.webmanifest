@@ -1,0 +1,24 @@
+{
+ "name": "CompEng Y1 Hub",
+ "short_name": "CompEng Y1",
+ "description": "Class space for Year 1 Computer Engineering, CST Gikondo",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0b3d2e",
+ "theme_color": "#0d6b4f",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
