@@ -236,15 +236,15 @@ for(const fl of FL){i++;toast("Uploading "+i+" of "+FL.length+"…");const t=FL.
 if(SB){const u=await putFile(fl);rec.url=u.url;rec.path=u.path}else rec.data=await readF(fl);
 await DB.put("note",uid(),rec)}toast(FL.length>1?FL.length+" files added":"Notes added");go("notes")}catch(err){toast("Upload failed. Check the Supabase storage step and your internet.")}}});
 document.addEventListener("change",async e=>{const i=e.target,u=i.dataset.up;if(i.dataset.sgf!==undefined){SGF=+i.value;go("groups");return}if(i.dataset.qm!==undefined){qmod=+i.value;go("games");return}if(!u||!i.files[0])return;const fl=i.files[0];
-if(!fl.type.startsWith("image/")){toast("Please choose a picture.");return}
+if(!fl.type.startsWith("image/")){toast("Please choose a picture from your device.");return}
 try{toast("Uploading…");
 if(u==="pic"){await DB.put("pic","pic:"+me,{name:me,...await saveImg(fl,160,true)});await loadPics();$("#me-av").innerHTML=av(me);toast("Profile picture saved");go("people")}
 if(u==="chatimg"){await DB.put("msg",uid(),{from:me,to:peer,...await saveImg(fl,640),ts:Date.now()});go("chat")}
 if(u==="photo"){const c=document.querySelector("[data-f2=photo] [name=c]");await DB.put("photo",uid(),{...await saveImg(fl,900),c:c?c.value.trim():"",by:me});toast("Photo added");go("album")}
-}catch(err){toast("Could not read that picture. Try another.")}i.value=""});
+}catch(err){toast("Could not read that picture. Try another one!")}i.value=""});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-x]");if(!b)return;const x=b.dataset.x,id=b.dataset.id;
 if(x==="go")go(id);
-if(x==="wish"){await DB.put("wall",uid(),{from:me,to:b.dataset.n,t:"Happy birthday! 🎂🎉"});toast("Birthday wish posted");go("wall")}
+if(x==="wish"){await DB.put("wall",uid(),{from:me,to:b.dataset.n,t:"Happy womb escape our special classmate!! 🎂🎉"});toast("Birthday wish posted");go("wall")}
 if(x==="sgj"){const k="sgj:"+id+":"+me,ex=(await DB.list("sgj")).some(y=>y.id===k);ex?await DB.del("sgj",k):await DB.put("sgj",k,{g:id,by:me});toast(ex?"You left the group":"You joined the group");go("groups")}
 if(x==="qgo"){const pool=bank().filter(q=>qmod<0||q[3]===qmod).sort(()=>Math.random()-.5);qz={i:0,s:0,n:Math.min(10,pool.length),l:pool};go("games")}
 if(x==="qmenu"){qz=null;go("games")}
