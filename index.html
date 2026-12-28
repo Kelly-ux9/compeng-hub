@@ -93,12 +93,13 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const day=Math.floor(Date.now()/864e5),week=Math.floor(Date.now()/6048e5);
 const SB=SB_URL&&SB_KEY,H={apikey:SB_KEY,"Content-Type":"application/json",...(SB_KEY.startsWith("eyJ")?{Authorization:"Bearer "+SB_KEY}:{})};
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)}
+async function srv(b){const r=await fetch("/api/data",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:ls.get("tk",null),...b})});
+if(r.status===401&&b.a!=="login"&&ls.get("tk",null)){ls.set("tk",null);ls.set("ok",null);location.reload()}return r}
 const DB={
-async list(k){if(!SB)return ls.get("d:"+k,[]);try{const r=await fetch(SB_URL+"/rest/v1/items?kind=eq."+k+"&order=created_at.desc&limit=2000",{headers:H});const j=await r.json();return j.reverse().map(x=>({...x.data,id:x.id,_t:x.created_at}))}catch(e){DB.bad=1;toast("Can’t reach the server. Check your internet and try again.");return[]}},
-async put(k,id,d){if(!SB){const a=ls.get("d:"+k,[]),i=a.findIndex(x=>x.id===id),o={...d,id,_t:new Date().toISOString()};i>-1?a[i]=o:a.push(o);ls.set("d:"+k,a);return}
-try{const r=await fetch(SB_URL+"/rest/v1/items",{method:"POST",headers:{...H,Prefer:"resolution=merge-duplicates"},body:JSON.stringify({id,kind:k,data:d})});if(!r.ok)toast("Could not save. Check the Supabase setup steps.")}catch(e){toast("Could not save. Check your internet and try again.")}},
-async del(k,id){if(!SB){ls.set("d:"+k,ls.get("d:"+k,[]).filter(x=>x.id!==id));return}
-try{await fetch(SB_URL+"/rest/v1/items?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:H})}catch(e){toast("Could not remove. Try again.")}}};
+async list(k){try{const r=await srv({a:"list",kind:k});if(!r.ok)throw 0;return(await r.json()).map(x=>({...x.data,id:x.id,_t:x.created_at}))}catch(e){DB.bad=1;toast("Can’t reach the server. Check your internet and try again.");return[]}},
+async put(k,id,d){try{const r=await srv({a:"put",kind:k,id,data:d});if(!r.ok)toast("Could not save.")}catch(e){toast("Could not save. Check your internet and try again.")}},
+async del(k,id){try{const r=await srv({a:"del",id});if(!r.ok)toast("Could not remove.")}catch(e){toast("Could not remove. Try again.")}}};
+async function sendFile(path,body,type){const r=await srv({a:"upload",path});if(!r.ok)return r;return fetch((await r.json()).url,{method:"PUT",headers:{"Content-Type":type},body})}
 /* Speed for 60+ users: a list is reused for 4 seconds, and screens share one request */
 const _raw=DB.list.bind(DB),_put=DB.put.bind(DB),_del=DB.del.bind(DB),_cache={};
 DB.list=k=>{const c=_cache[k];if(c&&Date.now()-c.t<4000)return c.p;const p=_raw(k).then(r=>{if(DB.bad)delete _cache[k];return r});_cache[k]={t:Date.now(),p};return p};
@@ -178,10 +179,10 @@ const hm=ts=>new Date(ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"
 const NOTE_MAX=20*1024*1024; /* biggest note file: 20 MB */
 /* With Supabase, big files go to Storage (bucket named notes) and only the link is saved in the table */
 async function putFile(fl){const path=Date.now().toString(36)+"-"+rnd(4)+"-"+fl.name.replace(/[^A-Za-z0-9._-]/g,"_");
-const r=await fetch(SB_URL+"/storage/v1/object/notes/"+path,{method:"POST",headers:{apikey:SB_KEY,...(SB_KEY.startsWith("eyJ")?{Authorization:"Bearer "+SB_KEY}:{}),"Content-Type":fl.type||"application/octet-stream"},body:fl});
+const r=await sendFile(path,fl,fl.type||"application/octet-stream");
 if(!r.ok)throw new Error("upload");return{path,url:SB_URL+"/storage/v1/object/public/notes/"+path}}
 /* Photos go to Storage (not the table) so 60+ phones do not download them again and again */
-async function saveImg(fl,max,sq){const d=await shrink(fl,max,sq);if(!SB)return{img:d};const b=await(await fetch(d)).blob(),path="img/"+Date.now().toString(36)+"-"+rnd(5)+".jpg",r=await fetch(SB_URL+"/storage/v1/object/notes/"+path,{method:"POST",headers:{apikey:SB_KEY,...(SB_KEY.startsWith("eyJ")?{Authorization:"Bearer "+SB_KEY}:{}),"Content-Type":"image/jpeg"},body:b});if(!r.ok)throw new Error("img");return{url:SB_URL+"/storage/v1/object/public/notes/"+path}}
+async function saveImg(fl,max,sq){const d=await shrink(fl,max,sq);if(!SB)return{img:d};const b=await(await fetch(d)).blob(),path="img/"+Date.now().toString(36)+"-"+rnd(5)+".jpg",r=await sendFile(path,b,"image/jpeg");if(!r.ok)throw new Error("img");return{url:SB_URL+"/storage/v1/object/public/notes/"+path}}
 const readF=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>ok(r.result);r.readAsDataURL(f)});
 /* ---- In-site note reader: PDFs drawn with pdf.js, Office files via Microsoft viewer, text and Drive links inline ---- */
 const RD=$("#rd"),RB=$("#rdb");let rdObs=null;
@@ -270,7 +271,7 @@ if(x==="mdel"){await DB.del("msg",id);go("chat")}
 if(x==="like"){const k="like:"+id+":"+me,ex=(await DB.list("like")).some(y=>y.id===k);ex?await DB.del("like",k):await DB.put("like",k,{p:id,by:me});go("album")}
 if(x==="pdel"){await DB.del("photo",id);toast("Photo removed");go("album")}
 if(x==="nread"){const nn=(await DB.list("note")).find(y=>y.id===id);if(nn)openNote(nn);return}
-if(x==="ndel"){const nn=(await DB.list("note")).find(y=>y.id===id);if(nn&&nn.path){try{await fetch(SB_URL+"/storage/v1/object/notes/"+nn.path,{method:"DELETE",headers:{apikey:SB_KEY,...(SB_KEY.startsWith("eyJ")?{Authorization:"Bearer "+SB_KEY}:{})}})}catch(e){}}await DB.del("note",id);toast("Notes removed");go("notes")}
+if(x==="ndel"){const nn=(await DB.list("note")).find(y=>y.id===id);if(nn&&nn.path){try{await srv({a:"unfile",path:nn.path})}catch(e){}}await DB.del("note",id);toast("Notes removed");go("notes")}
 if(x==="lb"){const o=$("#lb");o.innerHTML=`<img src="${b.src}" alt="Enlarged photo">`;o.hidden=false}});
 /* Live updates: refresh the open chat every 10s; check for unread messages every 40s elsewhere */
 setInterval(async()=>{tick++;if(!me||document.hidden)return;const inChat=cur==="chat"&&peer;if(!inChat&&tick%4)return;
@@ -284,7 +285,7 @@ const enc=new TextEncoder(),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).
 async function hashPin(pin,salt){const k=await crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveBits"]);return hex(await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:100000,hash:"SHA-256"},k,256))}
 const rnd=n=>{const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789";return[...crypto.getRandomValues(new Uint8Array(n))].map(x=>a[x%a.length]).join("")};
 let bad=0,lockT=0,CODES="";
-async function fieldsFor(){const n=$("#who").value,C=await DB.list("cred"),cl=C.some(x=>x.id==="cred:"+n);$("#claim").hidden=cl;$("#setupf").hidden=cl||n===ADMIN;$("#pinl").textContent=cl?"Your PIN":"Choose your PIN (at least 6 characters)";$("#hint").textContent=cl?"":(n===ADMIN?"Admin first sign-in: choose a PIN only you know.":"First time here? Enter the personal setup code Kelly gave you, then choose a PIN only you know.")}
+async function fieldsFor(){const n=$("#who").value,cl=(await(await srv({a:"claimed",name:n})).json()).claimed;$("#claim").hidden=cl;$("#setupf").hidden=cl;$("#setup").autocapitalize=n===ADMIN?"off":"characters";$("#pinl").textContent=cl?"Your PIN":"Choose your PIN (at least 6 characters)";$("#hint").textContent=cl?"":(n===ADMIN?"Admin first sign-in: enter your admin key as the setup code, then choose a PIN.":"First time here? Enter the personal setup code Kelly gave you, then choose a PIN only you know.")}
 $("#who").onchange=fieldsFor;
 const accessPanel=C=>{const cl=new Set(C.map(x=>x.name)),un=NAMES.filter(n=>n!==ADMIN&&!cl.has(n));
 return `<div class="panel"><h3>Student access (admin)</h3><p class="note"><b>${NAMES.filter(n=>cl.has(n)).length}</b> of ${NAMES.length} students have set their PIN. Each student needs a personal setup code for their first sign-in. Send each code privately, never in the class group.</p><button class="p" data-x="mkcodes" ${un.length?"":"disabled"}>Create setup codes for ${un.length} students</button>${CODES?`<p class="note">Copy these now. They are not shown again.</p><textarea readonly rows="8" aria-label="Setup codes">${esc(CODES)}</textarea>`:""}<details><summary>Forgot a PIN? Reset one student</summary><div class="row"><select id="rsel" aria-label="Student">${opts(ADMIN)}</select><button data-x="rescode">New setup code</button></div></details></div>`};
@@ -395,7 +396,7 @@ $("#bgo").onclick=()=>{$("#brief").hidden=true};$("#brief").onclick=e=>{if(e.tar
 /* ---- Web Push: real phone alerts even when the site is closed ---- */
 const b64u=b=>{const p="=".repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
 const pushOK=()=>"serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window&&SB&&!VAPID_PUBLIC_KEY.startsWith("PASTE");
-async function rpc(fn,body){return fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:H,body:JSON.stringify(body)})}
+async function rpc(fn,p){return srv(fn==="register_push"?{a:"push",endpoint:p.p_endpoint,p256dh:p.p_p256dh,auth:p.p_auth}:{a:"unpush",endpoint:p.p_endpoint})}
 /* Subscribes this phone and ties it to the student who is logged in (re-run on every login, so shared phones stay correct) */
 async function pushSync(force){if(!pushOK()||!me||Notification.permission!=="granted")return false;
 try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
@@ -442,7 +443,7 @@ if(out.length){ls.set("nr:"+me,[...done].slice(-80));await nfAlert(nfAdd(out))}}
 let nfBusy=0,nfT=null;
 async function nfPoll(){if(!me||!SB||nfBusy)return;nfBusy=1;
 try{let since=ls.get("nfs:"+me,0);const seed=!since;if(seed)since=Date.now()-3*864e5;
-const r=await fetch(SB_URL+"/rest/v1/items?select=id,kind,data,created_at&kind=in.("+NFK+")&created_at=gt."+encodeURIComponent(new Date(since).toISOString())+"&order=created_at.asc&limit=100",{headers:H});
+const r=await srv({a:"since",since:new Date(since).toISOString()});
 if(r.ok){const rows=await r.json(),items=[];let mx=since;
 for(const x of rows){const ts=Date.parse(x.created_at);if(ts>mx)mx=ts;const n=nfMap(x.kind,x.data||{});if(!n)continue;if(n.g==="chat"&&cur==="chat"&&peer===n.p&&!document.hidden)continue;items.push({id:x.id,...n,ts})}
 ls.set("nfs:"+me,seed&&!rows.length?Date.now():mx);const add=nfAdd(items);if(!seed)await nfAlert(add)}
@@ -479,13 +480,9 @@ $("#who").innerHTML=opts("");
 $("#login").onsubmit=async e=>{e.preventDefault();const n=$("#who").value,er=$("#err");er.textContent="";
 if(Date.now()<lockT){er.textContent="Too many wrong tries. Wait one minute and try again.";return}
 if(!window.crypto||!crypto.subtle){er.textContent="This browser cannot do secure sign-in. Open the site in Chrome or Safari.";return}
-DB.bad=0;const [C,I]=await Promise.all([DB.list("cred"),DB.list("invite")]);if(DB.bad){er.textContent="Can’t reach the server. Check your internet and try again.";return}
-const c=C.find(x=>x.id==="cred:"+n),pin=$("#pin").value;
-if(c){if(await hashPin(pin,c.salt)!==c.hash){if(++bad>=5){lockT=Date.now()+60000;bad=0}er.textContent="Wrong PIN. Try again.";return}}
-else{if(pin.length<6){er.textContent="Choose a PIN of at least 6 characters.";return}if(pin!==$("#pin2").value){er.textContent="The two PINs do not match.";return}
-if(n!==ADMIN){const iv=I.find(x=>x.id==="inv:"+n);if(!iv||await hashPin($("#setup").value.trim().toUpperCase(),iv.salt)!==iv.hash){if(++bad>=5){lockT=Date.now()+60000;bad=0}er.textContent="That setup code is not right. Ask Kelly for your personal code.";return}}
-const salt=rnd(12);await DB.put("cred","cred:"+n,{name:n,salt,hash:await hashPin(pin,salt)});if(n!==ADMIN)await DB.del("invite","inv:"+n)}
-bad=0;me=n;ls.set("me",n);ls.set("ok",n);await getToken(n,pin);enter()};
+if(!$("#claim").hidden&&$("#pin").value!==$("#pin2").value){er.textContent="The two PINs do not match.";return}
+try{const r=await srv({a:"login",name:n,pin:$("#pin").value,setup:$("#setup").value}),d=await r.json();if(!r.ok){er.textContent=d.error;return}ls.set("tk",d.token);ls.set("sid",null)}catch(e){er.textContent="Can’t reach the server. Check your internet and try again.";return}
+bad=0;me=n;ls.set("me",n);ls.set("ok",n);enter()};
 $("#out").onclick=async()=>{await pushOff();ls.set("me",null);ls.set("ok",null);ls.set("tk",null);ls.set("sid",null);location.reload()};
 $("#theme").onclick=()=>{const r=document.documentElement,n=getComputedStyle(r).colorScheme==="dark"?"light":"dark";r.dataset.theme=n;ls.set("th",n)};
 const th=ls.get("th",null);if(th)document.documentElement.dataset.theme=th;
@@ -538,7 +535,6 @@ function beat(visit){const section=sec,seconds=Math.round(acc);acc=0;if(!ls.get(
 chain=chain.then(async()=>{const r=await api({a:"beat",section,seconds,visit,session:ls.get("sid",null)});if(r.s===200)ls.set("sid",r.d.session)})}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)beat()});
 const go0=go;go=async v=>{if(v!==sec||!go.done){beat();sec=v;go.done=1;beat(true)}await go0(v)};
-async function getToken(n,pin){const r=await api({a:"login",name:n,pin});ls.set("tk",r.s===200?r.d.token:null);ls.set("sid",null)}
 /* Admin only: the key is asked once per browser tab and checked by the server */
 async function adminCall(b){let k=sessionStorage.getItem("ak")||prompt("Admin key");if(!k)return null;const r=await api({...b,key:k});
 if(r.s===200){sessionStorage.setItem("ak",k);return r.d}if(r.s===403)sessionStorage.removeItem("ak");toast(r.s===403?"Wrong admin key.":"Could not load. Try again.");return null}
