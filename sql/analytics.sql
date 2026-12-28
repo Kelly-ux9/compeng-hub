@@ -64,3 +64,9 @@ select jsonb_build_object(
 $$;
 revoke execute on function public.hub_beat(uuid,text,text,int,boolean,text), public.hub_view_counts(text[]), public.hub_overview(int) from public, anon, authenticated;
 grant execute on function public.hub_beat(uuid,text,text,int,boolean,text), public.hub_view_counts(text[]), public.hub_overview(int) to service_role;
+
+-- Counts wrong PIN tries.
+create table if not exists public.hub_fails(name text primary key, n int not null, at timestamptz not null);
+alter table public.hub_fails enable row level security;
+revoke all on public.hub_fails from anon, authenticated;
+grant all on public.hub_fails to service_role;
