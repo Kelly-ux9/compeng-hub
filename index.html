@@ -60,7 +60,7 @@ main{padding-bottom:24px}#shell>p.note{padding:0 16px calc(110px + env(safe-area
   <h3>United you stand, Divide you fall!</h3>
 <div class="bands" aria-hidden="true"><i style="background:#7b4a2d"></i><i style="background:#d33b2c"></i><i style="background:#f08a24"></i><i style="background:#f2c91d"></i><i style="background:#2f9e5a"></i><i style="background:#2f6fd0"></i><i style="background:#8a4fc7"></i></div>
 <p class="note">Year 1 Computer Engineering · College of Science and Technology, Gikondo Campus</p>
-<form class="panel" id="login"><label>Who are you?<select id="who"></select></label><br><br><p id="hint" class="note"></p><label id="setupf" hidden>Setup code from Kelly<input id="setup" autocomplete="off" autocapitalize="characters" placeholder="For example K7M2QX"></label><label><span id="pinl">Your PIN</span><input id="pin" type="password" autocomplete="current-password" required></label><label id="claim" hidden>Repeat your PIN<input id="pin2" type="password" autocomplete="new-password"></label><p id="err" role="alert" style="color:#c0392b;font-weight:700;margin:10px 0 0"></p><br><button class="p" type="submit">Enter the hub</button></form>
+<form class="panel" id="login"><label>Who are you?<select id="who"></select></label><br><br><p id="hint" class="note"></p><label id="setupf" hidden>Setup code from Kelly<input id="setup" autocomplete="off" autocapitalize="characters" placeholder="For example K7M2QX"></label><label><span id="pinl">Your PIN</span><input id="pin" type="password" autocomplete="current-password" required></label><label id="claim" hidden>Repeat your PIN<input id="pin2" type="password" autocomplete="new-password"></label><p class="note">The hub records visit time, pages opened and news views so the class admin can improve it.</p><p id="err" role="alert" style="color:#c0392b;font-weight:700;margin:10px 0 0"></p><br><button class="p" type="submit">Enter the hub</button></form>
 </main></div>
 <div id="shell" hidden>
 <div class="top"><span class="who"><span id="me-av"></span><b id="me-name"></b></span><span><button id="bell" type="button" aria-label="Notifications"><span aria-hidden="true">🔔</span><span id="bdg" class="dot" hidden></span></button> <button id="inst" hidden aria-label="Install the app"><span aria-hidden="true">📲</span><span class="bl">Install</span></button> <button id="theme" aria-label="Switch dark or light mode"><span aria-hidden="true">🌓</span><span class="bl">Theme</span></button> <button id="out" aria-label="Leave"><span aria-hidden="true">🚪</span><span class="bl">Leave</span></button></span></div>
@@ -128,7 +128,7 @@ const i=sh.indexOf(me);let b=i%2===0?sh[i+1]:sh[i-1];if(!b)b=sh[i-1];
 const starts=["Ask what made them pick this course.","Swap one study tip.","Share your favourite campus snack.","Plan a 20-minute study session together."];
 return `${TODAY}<div class="hero"><div class="bands" aria-hidden="true"><i style="background:#7b4a2d"></i><i style="background:#d33b2c"></i><i style="background:#f08a24"></i><i style="background:#f2c91d"></i><i style="background:#2f9e5a"></i><i style="background:#2f6fd0"></i><i style="background:#8a4fc7"></i></div><h1>Hello, ${esc(me)}</h1><p>Computer Engineering · Year 1 · Semester 1</p><div class="stats"><div><b>${st.meets}</b><span>classmates met</span></div><div><b>${st.waves}</b><span>hellos sent</span></div><div><b>${earnedNow(st).length}</b><span>badges</span></div></div></div>
 <div class="tiles"><button class="tile" data-x="go" data-id="meet"><span aria-hidden="true">🤝</span><b>Meet up</b><span class="note">Your code and bingo</span></button><button class="tile" data-x="go" data-id="chat"><span aria-hidden="true">💬</span><b>Chat</b><span class="note">Message a classmate</span></button><button class="tile" data-x="go" data-id="games"><span aria-hidden="true">🎮</span><b>Games</b><span class="note">Quiz and guessing</span></button><button class="tile" data-x="go" data-id="album"><span aria-hidden="true">📸</span><b>Album</b><span class="note">Class photos</span></button></div>
-${BD.length?`<div class="panel"><h3>🎂 Birthdays</h3>${BD.slice(0,3).map(x=>`<p>${x.k===0?"🎉 <b>Today:</b> ":""}<b>${esc(x.n)}</b> <span class="note">${x.k===0?"Say happy birthday!":x.k===1?"tomorrow":"in "+x.k+" days"}</span></p>`).join("")}<button data-x="go" data-id="bday">Birthday board</button></div>`:""}<div class="panel"><h3>📢 Announcements</h3>${AN.length?AN.map(a=>`<p>${a.pin?"📌 ":""}${CI[a.cat]||"📢"} <b>${esc(a.t)}</b><br><span class="note">${esc(a.text.slice(0,90))}${a.text.length>90?"…":""} · ${esc(a.by)}</span></p>`).join(""):'<p class="empty">No announcements yet.</p>'}<button data-x="go" data-id="news">See all or post one</button></div>
+${BD.length?`<div class="panel"><h3>🎂 Birthdays</h3>${BD.slice(0,3).map(x=>`<p>${x.k===0?"🎉 <b>Today:</b> ":""}<b>${esc(x.n)}</b> <span class="note">${x.k===0?"Say happy birthday!":x.k===1?"tomorrow":"in "+x.k+" days"}</span></p>`).join("")}<button data-x="go" data-id="bday">Birthday board</button></div>`:""}<div class="panel"><h3>📢 Announcements</h3>${AN.length?AN.map(a=>`<p data-ann="${a.id}">${a.pin?"📌 ":""}${CI[a.cat]||"📢"} <b>${esc(a.t)}</b><br><span class="note">${esc(a.text.slice(0,90))}${a.text.length>90?"…":""} · ${esc(a.by)}</span><br>${vc(a.id)}</p>`).join(""):'<p class="empty">No announcements yet.</p>'}<button data-x="go" data-id="news">See all or post one</button></div>
 <div class="panel"><h3>This week’s Coffee Buddy</h3><div class="who">${av(b)}<div><b>${esc(b)}</b><br><span class="note">${starts[week%4]}</span></div></div></div>
 <div class="panel"><h3>Today’s icebreaker</h3><p><b>${ICE[day%ICE.length]}</b></p>
 <form data-form="ice" class="row"><input name="t" required maxlength="140" placeholder="Your answer" aria-label="Your answer"><button class="p">Post answer</button></form>
@@ -322,7 +322,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 /* ---- Announcements: anyone can post, admin can pin, author or admin can delete ---- */
 const CATS=["General","Exam","Class","Event","Urgent"],CI={General:"📢",Exam:"📝",Class:"🏫",Event:"🎉",Urgent:"🚨"};
 const annSort=l=>l.slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.ts-a.ts);
-const annCard=a=>`<div class="panel${a.pin?" pin":""}"><b>${a.pin?"📌 ":""}${CI[a.cat]||"📢"} ${esc(a.t)}</b><p>${esc(a.text)}</p><p class="note">${esc(a.cat)} · by ${esc(a.by)} · ${new Date(a.ts).toLocaleDateString([],{day:"numeric",month:"short"})} ${hm(a.ts)}</p>${me===ADMIN?`<button class="x" data-x="apin" data-id="${a.id}">${a.pin?"Unpin":"Pin"}</button> `:""}${a.by===me||me===ADMIN?`<button class="x" data-x="adel" data-id="${a.id}">Delete</button>`:""}</div>`;
+const annCard=a=>`<div data-ann="${a.id}" class="panel${a.pin?" pin":""}"><b>${a.pin?"📌 ":""}${CI[a.cat]||"📢"} ${esc(a.t)}</b><p>${esc(a.text)}</p><p class="note">${esc(a.cat)} · by ${esc(a.by)} · ${new Date(a.ts).toLocaleDateString([],{day:"numeric",month:"short"})} ${hm(a.ts)}</p>${vc(a.id)} ${me===ADMIN?`<button class="x" data-x="apin" data-id="${a.id}">${a.pin?"Unpin":"Pin"}</button> `:""}${a.by===me||me===ADMIN?`<button class="x" data-x="adel" data-id="${a.id}">Delete</button>`:""}</div>`;
 V.news=async()=>{const A=annSort(await DB.list("ann"));
 return `<h2>Announcements</h2><p class="note">Anyone in the class can post. Keep it useful and kind.</p><form data-f2="ann" class="panel"><div class="row"><input name="t" required maxlength="80" placeholder="Title, e.g. Maths quiz on Friday"><select name="c" aria-label="Type">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></div><textarea name="x" required maxlength="500" rows="3" placeholder="Write the details" aria-label="Details"></textarea><br><br><button class="p">Publish</button></form>${A.length?A.map(annCard).join(""):'<p class="empty">No announcements yet. Post the first one.</p>'}`};
 
@@ -383,7 +383,7 @@ if(urg)h=`<div class="panel urg"><b>🚨 ${esc(urg.t)}</b><p style="margin:6px 0
 const nA=AN.filter(a=>a.ts>since&&a.by!==me).sort((a,b)=>b.ts-a.ts),nN=N.filter(n=>new Date(n._t).getTime()>since&&n.by!==me),
 soon=D.map(x=>({...x,n:Math.round((new Date(x.d+"T00:00:00")-t0)/864e5)})).filter(x=>x.n>=0&&x.n<=7).sort((a,b)=>a.n-b.n).slice(0,3);
 h+=`<div class="panel nw"><h3>✨ What’s new</h3>`;
-if(nA.length)h+=`<p><span class="cnt">${nA.length}</span><b>new announcement${nA.length>1?"s":""}</b></p>`+nA.slice(0,3).map(a=>`<p class="note">${CI[a.cat]||"📢"} <b>${esc(a.t)}</b> · ${esc(a.text.slice(0,70))}${a.text.length>70?"…":""}</p>`).join("")+`<button data-x="go" data-id="news">Read announcements</button>`;
+if(nA.length)h+=`<p><span class="cnt">${nA.length}</span><b>new announcement${nA.length>1?"s":""}</b></p>`+nA.slice(0,3).map(a=>`<p data-ann="${a.id}" class="note">${CI[a.cat]||"📢"} <b>${esc(a.t)}</b> · ${esc(a.text.slice(0,70))}${a.text.length>70?"…":""}</p>`).join("")+`<button data-x="go" data-id="news">Read announcements</button>`;
 if(nN.length)h+=`<p><span class="cnt">${nN.length}</span><b>new note${nN.length>1?"s":""} uploaded</b></p>`+nN.slice(0,3).map(n=>`<p class="note">📚 ${esc(MODS[n.m]?MODS[n.m][0]:"")} · ${esc(n.t)}</p>`).join("")+`<button data-x="go" data-id="notes">Open notes</button>`;
 if(soon.length)h+=`<p><b>⏰ Coming up</b></p>`+soon.map(x=>`<p class="note"><b>${esc(x.t)}</b> · ${esc(MODS[x.m][0])} · ${x.n===0?"today":x.n===1?"tomorrow":"in "+x.n+" days"}</p>`).join("");
 if(!nA.length&&!nN.length&&!soon.length)h+=`<p class="empty">You are all caught up. Nothing new since your last visit.</p>`;
@@ -485,8 +485,8 @@ if(c){if(await hashPin(pin,c.salt)!==c.hash){if(++bad>=5){lockT=Date.now()+60000
 else{if(pin.length<6){er.textContent="Choose a PIN of at least 6 characters.";return}if(pin!==$("#pin2").value){er.textContent="The two PINs do not match.";return}
 if(n!==ADMIN){const iv=I.find(x=>x.id==="inv:"+n);if(!iv||await hashPin($("#setup").value.trim().toUpperCase(),iv.salt)!==iv.hash){if(++bad>=5){lockT=Date.now()+60000;bad=0}er.textContent="That setup code is not right. Ask Kelly for your personal code.";return}}
 const salt=rnd(12);await DB.put("cred","cred:"+n,{name:n,salt,hash:await hashPin(pin,salt)});if(n!==ADMIN)await DB.del("invite","inv:"+n)}
-bad=0;me=n;ls.set("me",n);ls.set("ok",n);enter()};
-$("#out").onclick=async()=>{await pushOff();ls.set("me",null);ls.set("ok",null);location.reload()};
+bad=0;me=n;ls.set("me",n);ls.set("ok",n);await getToken(n,pin);enter()};
+$("#out").onclick=async()=>{await pushOff();ls.set("me",null);ls.set("ok",null);ls.set("tk",null);ls.set("sid",null);location.reload()};
 $("#theme").onclick=()=>{const r=document.documentElement,n=getComputedStyle(r).colorScheme==="dark"?"light":"dark";r.dataset.theme=n;ls.set("th",n)};
 const th=ls.get("th",null);if(th)document.documentElement.dataset.theme=th;
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
@@ -519,7 +519,47 @@ if(a==="join"){const id="join:"+b.dataset.id+":"+me,ex=(await DB.list("join")).s
 if(a==="wdel"){await DB.del("wall",b.dataset.id);toast("Post deleted");go("wall")}
 if(a==="del"){await DB.del(b.dataset.k,b.dataset.id);toast("Removed");go(cur)}
 if(a==="rx"){const id="r:"+b.dataset.id+":"+b.dataset.e+":"+me;const ex=(await DB.list("react")).some(r=>r.id===id);ex?await DB.del("react",id):await DB.put("react",id,{p:b.dataset.id,e:b.dataset.e,by:me});go("wall")}});
-loadRoster().then(()=>{$("#who").innerHTML=opts("");if(me&&NAMES.includes(me)&&ls.get("ok",null)===me)enter();else{$("#gate").hidden=false;fieldsFor()}});
+/* ===== Views and admin overview ===== */
+const api=async b=>{try{const r=await fetch("/api/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:ls.get("tk",null),...b}),keepalive:true});return{s:r.status,d:await r.json()}}catch(e){return{s:0}}};
+const vc=id=>`<button class="x" data-vc="${esc(id)}" aria-label="Views">👁 …</button>`;
+const paint=d=>Object.entries(d).forEach(([id,n])=>document.querySelectorAll("[data-vc]").forEach(e=>{if(e.dataset.vc===id)e.textContent="👁 "+n}));
+/* A view counts when the news is at least half on screen for 1 second */
+const seen=new Set,waits=new Map;
+const eye=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;clearTimeout(waits.get(el));
+if(e.isIntersecting&&!document.hidden)waits.set(el,setTimeout(async()=>{const id=el.dataset.ann;if(seen.has(id))return;seen.add(id);const r=await api({a:"seen",ids:[id],source:cur});r.s===200?paint(r.d):seen.delete(id)},1000))}),{threshold:.5});
+let cq;new MutationObserver(()=>{clearTimeout(cq);cq=setTimeout(async()=>{const els=[...document.querySelectorAll("[data-ann]:not([data-w])")];if(!els.length)return;els.forEach(e=>{e.dataset.w=1;eye.observe(e)});
+const r=await api({a:"counts",ids:els.map(e=>e.dataset.ann)});if(r.s===200){els.forEach(e=>{if(!r.d[e.dataset.ann])r.d[e.dataset.ann]=0});paint(r.d)}},200)}).observe(document.body,{childList:true,subtree:true});
+/* Usage time: counted only while the page is visible and touched in the last 3 minutes */
+let sec="home",acc=0,last=Date.now(),touched=Date.now();
+["pointerdown","keydown","scroll","touchstart"].forEach(v=>addEventListener(v,()=>touched=Date.now(),{passive:true,capture:true}));
+setInterval(()=>{const t=Date.now();if(!document.hidden&&t-touched<18e4)acc+=Math.min(t-last,2000)/1000;last=t;if(acc>=20)beat()},1000);
+let chain=Promise.resolve();
+function beat(visit){const section=sec,seconds=Math.round(acc);acc=0;if(!ls.get("tk",null)||(!seconds&&!visit))return;
+chain=chain.then(async()=>{const r=await api({a:"beat",section,seconds,visit,session:ls.get("sid",null)});if(r.s===200)ls.set("sid",r.d.session)})}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)beat()});
+const go0=go;go=async v=>{if(v!==sec||!go.done){beat();sec=v;go.done=1;beat(true)}await go0(v)};
+async function getToken(n,pin){const r=await api({a:"login",name:n,pin});ls.set("tk",r.s===200?r.d.token:null);ls.set("sid",null)}
+/* Admin only: the key is asked once per browser tab and checked by the server */
+async function adminCall(b){let k=sessionStorage.getItem("ak")||prompt("Admin key");if(!k)return null;const r=await api({...b,key:k});
+if(r.s===200){sessionStorage.setItem("ak",k);return r.d}if(r.s===403)sessionStorage.removeItem("ak");toast(r.s===403?"Wrong admin key.":"Could not load. Try again.");return null}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-vc]");if(!b||me!==ADMIN)return;const L=await adminCall({a:"viewers",id:b.dataset.vc});if(!L)return;
+alert(L.length?L.length+" viewers\n\n"+L.map(x=>x.user_name+" · "+x.source+" · "+ago(Date.parse(x.first_seen))).join("\n"):"No viewers yet.")});
+let sdays=7;
+const dur=s=>s<60?s+"s":s<3600?Math.floor(s/60)+"m "+s%60+"s":Math.floor(s/3600)+"h "+Math.floor(s%3600/60)+"m";
+const label=k=>(TABS.find(t=>t[0]===k)||[k,k])[1];
+const bars=(L,key,f)=>{const S=L.slice().sort((a,b)=>b[key]-a[key]),m=S.length?S[0][key]||1:1;return S.map(x=>`<div class="who"><span style="flex:1">${esc(label(x.section))}</span><b>${f(x)}</b></div><div class="bar"><div style="width:${x[key]/m*100}%"></div></div>`).join("")||'<p class="empty">No data yet.</p>'};
+V.stats=async()=>{if(me!==ADMIN)return"";const d=await adminCall({a:"overview",days:sdays});if(!d)return'<h2>Overview</h2><button data-x="go" data-id="stats">Enter admin key</button>';
+const S=d.students,total=S.reduce((a,x)=>a+x.seconds,0),never=NAMES.filter(n=>!S.some(x=>x.name===n));
+return `<h2>Overview</h2><select data-days aria-label="Period">${[[1,"Last 24 hours"],[7,"Last 7 days"],[30,"Last 30 days"],[365,"All time (1 year)"]].map(([v,t])=>`<option value="${v}"${v===sdays?" selected":""}>${t}</option>`).join("")}</select>
+<div class="panel"><p><b>${S.length}</b> of ${NAMES.length} students visited · <b>${S.reduce((a,x)=>a+x.sessions,0)}</b> visits · <b>${dur(total)}</b> total time</p></div>
+<div class="panel"><h3>Most visited sections</h3>${bars(d.sections,"visits",x=>x.visits+" visits · "+x.people+" people")}</div>
+<div class="panel"><h3>Longest time spent</h3>${bars(d.sections,"seconds",x=>dur(x.seconds))}</div>
+<div class="panel"><h3>Students</h3>${S.map(s=>`<details><summary>${esc(s.name)} · ${dur(s.seconds)} · ${s.sessions} visits</summary><p class="note">Last seen ${ago(Date.parse(s.last_seen))}</p>${d.detail.filter(x=>x.user_name===s.name).sort((a,b)=>b.seconds-a.seconds).map(x=>`<p class="note">${esc(label(x.section))}: ${x.visits}× · ${dur(x.seconds)}</p>`).join("")}</details>`).join("")||'<p class="empty">No visits yet.</p>'}</div>
+<div class="panel"><h3>Recent visits</h3>${d.recent.map(r=>`<p class="note"><b>${esc(r.name)}</b> · ${new Date(r.started_at).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Africa/Kigali"})} · ${dur(r.seconds)} · ${esc(r.device)}</p>`).join("")}</div>
+<div class="panel"><details><summary>No visit in this period (${never.length})</summary><p class="note">${never.map(esc).join(", ")}</p></details></div>`};
+document.addEventListener("change",e=>{if(e.target.dataset.days!==undefined){sdays=+e.target.value;go("stats")}});
+const enter0=enter;enter=()=>{if(me===ADMIN&&!TABS.some(t=>t[0]==="stats")){TABS.push(["stats","Overview"]);ICO.stats="📈"}enter0()};
+loadRoster().then(()=>{$("#who").innerHTML=opts("");if(me&&NAMES.includes(me)&&ls.get("ok",null)===me&&ls.get("tk",null))enter();else{$("#gate").hidden=false;fieldsFor()}});
 </script>
 </body>
 </html>
