@@ -1,31 +1,12 @@
 // Views and usage analytics. Needs env var ADMIN_KEY (long secret only the admin knows).
-import crypto from 'node:crypto';
-import { createClient } from '@supabase/supabase-js';
+import { db, must, same, userOf } from './_auth.js';
 
-const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
-const sign = (s) => crypto.createHmac('sha256', 'hub-token:' + process.env.SUPABASE_SERVICE_ROLE_KEY).update(s).digest('base64url');
-const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
-const userOf = (token) => {
-  const [p, mac] = String(token || '').split('.');
-  if (!p || !mac || !same(mac, sign(p))) return null;
-  return Buffer.from(p, 'base64url').toString();
-};
-const must = ({ data, error }) => { if (error) throw error; return data; };
 const ids = (a) => (Array.isArray(a) ? a.filter((i) => typeof i === 'string').slice(0, 100) : []);
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   const b = req.body || {};
   try {
-    if (b.a === 'login') {
-      const row = must(await db.from('items').select('data').eq('id', 'cred:' + b.name).maybeSingle());
-      const c = row?.data;
-      if (!c || !same(crypto.pbkdf2Sync(String(b.pin), c.salt, 100000, 32, 'sha256').toString('hex'), c.hash))
-        return res.status(401).json({ error: 'Wrong PIN' });
-      const p = Buffer.from(String(b.name)).toString('base64url');
-      return res.json({ token: p + '.' + sign(p) });
-    }
-
     // Admin-only actions: checked on the server, never by the page.
     if (b.a === 'viewers' || b.a === 'overview') {
       const key = process.env.ADMIN_KEY;
@@ -36,7 +17,7 @@ export default async function handler(req, res) {
       return res.json(must(await db.rpc('hub_overview', { p_days: days })));
     }
 
-    const user = userOf(b.token);
+    const user = await userOf(b.token);
     if (!user) return res.status(401).json({ error: 'Sign in again' });
 
     if (b.a === 'beat') {
